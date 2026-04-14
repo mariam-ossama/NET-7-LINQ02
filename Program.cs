@@ -45,6 +45,7 @@ namespace NET_7_LINQ02
              */
             Header("Question 3");
             var productsBelow25 = ProductList
+                .OrderBy(p => p.UnitPrice)
                 .TakeWhile(p => p.UnitPrice < 25);
             foreach (var product in productsBelow25)
             {
@@ -167,7 +168,7 @@ namespace NET_7_LINQ02
             //    .Where(p => p.UnitsInStock > 0)
             //    .Count();
             int totalUnitsInStock = ProductList
-                .Count(p => p.UnitsInStock > 0);
+                .Sum(p => p.UnitsInStock);
             Console.WriteLine($"Total units in stock: {totalUnitsInStock} units");
             Separator();
             #endregion
@@ -177,12 +178,16 @@ namespace NET_7_LINQ02
              * 11. Find the CHEAPEST and MOST EXPENSIVE product prices
              */
             Header("Question 11");
+            //var cheapestProduct = ProductList
+            //    .OrderBy(p => p.UnitPrice)
+            //    .FirstOrDefault();
             var cheapestProduct = ProductList
-                .OrderBy(p => p.UnitPrice)
-                .FirstOrDefault();
+                .MinBy(p => p.UnitPrice);
+            //var mostExpensiveProduct = ProductList
+            //    .OrderByDescending(p => p.UnitPrice)
+            //    .FirstOrDefault();
             var mostExpensiveProduct = ProductList
-                .OrderByDescending(p => p.UnitPrice)
-                .FirstOrDefault();
+                .MaxBy(p => p.UnitPrice);
             Console.WriteLine($"Cheapest product: {cheapestProduct?.ProductName} - {cheapestProduct?.UnitPrice} EGP");
             Console.WriteLine($"Most expensive product: {mostExpensiveProduct?.ProductName} - {mostExpensiveProduct?.UnitPrice} EGP");
             Separator();
@@ -265,6 +270,7 @@ namespace NET_7_LINQ02
              * 16. Get the first product whose price is greater than 50.
              */
             Header("Question 16");
+            // I am sure there is a product above 50, so I will use First()
             var firstProductAbove50 = ProductList
                 .First(p => p.UnitPrice > 50);
             Console.WriteLine($"Result: {firstProductAbove50}");
